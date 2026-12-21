@@ -1277,7 +1277,7 @@ function updateQuestCompass() {
         coordsEl.innerHTML = `<span style="color:${color}">${label}: ${arrow}</span>`;
     } else {
         // Если квестов нет
-        coordsEl.textContent = `Долгота: ${playerPos.x}, Широта: ${playerPos.y}`;
+        coordsEl.textContent = `Долг.: ${playerPos.x}, Шир.: ${playerPos.y}`;
     }
 }
     function addTouchControls() {
