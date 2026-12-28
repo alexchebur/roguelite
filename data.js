@@ -96,14 +96,18 @@ const DataModule = (function() {
     };
 
     const ENEMY_TYPES = [
+        // ==========================================
         // === УРОВЕНЬ 1-3 (Начальные) ===
+        // ==========================================
+        
+        // --- БАЗОВЫЕ ---
         { 
             name: "Крыса", 
             char: getChar('ENEMY_RAT'), 
             color: "#795548", 
             hp: [8, 12], atk: [1, 1], def: [0, 0], 
             lootType: "food", speed: 10, range: 1,
-            biomes: ['dungeon', 'cave', 'rogue', 'cellular'] // Встречается везде, кроме льда и руин
+            biomes: ['dungeon', 'cave', 'rogue', 'cellular']
         },
         { 
             name: "Кобольд", 
@@ -111,7 +115,7 @@ const DataModule = (function() {
             color: "#4CAF50", 
             hp: [12, 18], atk: [1, 1], def: [0, 1], 
             lootType: "gold", speed: 13, range: 1,
-            biomes: ['dungeon', 'cave', 'rogue', 'cellular'] // Любит темные места и руины
+            biomes: ['dungeon', 'cave', 'rogue', 'cellular']
         },
         { 
             name: "Гоблин", 
@@ -119,7 +123,7 @@ const DataModule = (function() {
             color: "#4CAF50", 
             hp: [12, 18], atk: [1, 2], def: [0, 1], 
             lootType: "gold", speed: 10, range: 1,
-            biomes: ['dungeon', 'cave', 'rogue', 'cellular'] // Любит темные места и руины
+            biomes: ['dungeon', 'cave', 'rogue', 'cellular']
         },
         { 
             name: "Троглодит", 
@@ -127,7 +131,7 @@ const DataModule = (function() {
             color: "#aaddff", 
             hp: [12, 18], atk: [1, 2], def: [0, 1], 
             lootType: "gold", speed: 10, range: 1,
-            biomes: ['icy', 'cave', 'cellular'] // Любит темные места и руины
+            biomes: ['icy', 'cave', 'cellular']
         },
         { 
             name: "Волк", 
@@ -135,25 +139,159 @@ const DataModule = (function() {
             color: "#9E9E9E", 
             hp: [15, 22], atk: [2, 3], def: [0, 1], 
             lootType: "food", speed: 10, range: 1,
-            biomes: ['cave', 'icy', 'cellular', 'rogue'] // Хищник пещер и холода
+            biomes: ['cave', 'icy', 'cellular', 'rogue']
         },
-        
+
+        // --- ВАРИАЦИИ КРЫСЫ ---
+        { 
+            name: "Бешеная Крыса", 
+            char: getChar('ENEMY_RAT'), 
+            color: "#8d6e63", 
+            hp: [10, 14], atk: [2, 2], def: [0, 0], 
+            lootType: "food", speed: 12, range: 1,
+            biomes: ['dungeon', 'cave', 'rogue', 'cellular']
+        },
+        { 
+            name: "Гигантская Крыса", 
+            char: getChar('ENEMY_RAT'), 
+            color: "#5d4037", 
+            hp: [14, 18], atk: [1, 2], def: [1, 1], 
+            lootType: "food", speed: 9, range: 1,
+            biomes: ['dungeon', 'cave', 'cellular']
+        },
+        { 
+            name: "Чумная Крыса", 
+            char: getChar('ENEMY_RAT'), 
+            color: "#aeea00", 
+            hp: [8, 12], atk: [1, 1], def: [0, 0], 
+            lootType: "food", speed: 11, range: 1,
+            biomes: ['dungeon', 'rogue', 'cellular']
+        },
+
+        // --- ВАРИАЦИИ КОБОЛЬДА ---
+        { 
+            name: "Пещерный Кобольд", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#2e7d32", 
+            hp: [14, 20], atk: [1, 2], def: [1, 1], 
+            lootType: "gold", speed: 12, range: 1,
+            biomes: ['cave', 'cellular']
+        },
+        { 
+            name: "Кобольд-разведчик", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#66bb6a", 
+            hp: [10, 16], atk: [1, 1], def: [0, 1], 
+            lootType: "gold", speed: 15, range: 1,
+            biomes: ['dungeon', 'rogue']
+        },
+        { 
+            name: "Кобольд-шахтер", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#4caf50", 
+            hp: [12, 18], atk: [2, 3], def: [0, 1], 
+            lootType: "gold", speed: 11, range: 1,
+            biomes: ['dungeon', 'cave']
+        },
+
+        // --- ВАРИАЦИИ ГОБЛИНА ---
+        { 
+            name: "Гоблин-мародер", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#388e3c", 
+            hp: [14, 20], atk: [2, 3], def: [0, 1], 
+            lootType: "gold", speed: 11, range: 1,
+            biomes: ['dungeon', 'rogue']
+        },
+        { 
+            name: "Хромой Гоблин", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#81c784", 
+            hp: [10, 14], atk: [1, 1], def: [0, 0], 
+            lootType: "gold", speed: 8, range: 1,
+            biomes: ['dungeon', 'cave', 'rogue', 'cellular']
+        },
+        { 
+            name: "Гоблин-вор", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#4caf50", 
+            hp: [12, 18], atk: [1, 2], def: [0, 1], 
+            lootType: "gold", speed: 14, range: 1,
+            biomes: ['rogue', 'dungeon']
+        },
+
+        // --- ВАРИАЦИИ ТРОГЛОДИТА ---
+        { 
+            name: "Ледяной Троглодит", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#b3e5fc", 
+            hp: [14, 20], atk: [1, 2], def: [1, 2], 
+            lootType: "gold", speed: 9, range: 1,
+            biomes: ['icy']
+        },
+        { 
+            name: "Слепой Троглодит", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#81d4fa", 
+            hp: [12, 18], atk: [2, 3], def: [0, 1], 
+            lootType: "gold", speed: 11, range: 1,
+            biomes: ['cave', 'cellular']
+        },
+        { 
+            name: "Троглодит-охотник", 
+            char: getChar('ENEMY_GOBLIN'), 
+            color: "#4fc3f7", 
+            hp: [12, 18], atk: [1, 2], def: [0, 1], 
+            lootType: "food", speed: 12, range: 1,
+            biomes: ['icy', 'cave']
+        },
+
+        // --- ВАРИАЦИИ ВОЛКА ---
+        { 
+            name: "Серый Волк", 
+            char: getChar('ENEMY_WOLF'), 
+            color: "#757575", 
+            hp: [15, 22], atk: [2, 3], def: [0, 1], 
+            lootType: "food", speed: 11, range: 1,
+            biomes: ['cave', 'rogue']
+        },
+        { 
+            name: "Бледный Волк", 
+            char: getChar('ENEMY_WOLF'), 
+            color: "#eeeeee", 
+            hp: [14, 20], atk: [2, 3], def: [0, 1], 
+            lootType: "food", speed: 12, range: 1,
+            biomes: ['icy']
+        },
+        { 
+            name: "Подземный Волк", 
+            char: getChar('ENEMY_WOLF'), 
+            color: "#616161", 
+            hp: [18, 25], atk: [2, 3], def: [1, 2], 
+            lootType: "food", speed: 10, range: 1,
+            biomes: ['cave', 'cellular', 'dungeon']
+        },
+
+        // ==========================================
         // === УРОВЕНЬ 4-6 (Средние) ===
+        // ==========================================
+
+        // --- БАЗОВЫЕ ---
         { 
             name: "Бандит", 
             char: getChar('ENEMY_BANDIT'), 
             color: "#FF9800", 
             hp: [18, 25], atk: [2, 4], def: [0, 1], 
             lootType: "weapon", speed: 10, range: 1,
-            biomes: ['rogue', 'dungeon'] // Обитает в руинах и старых подземельях
+            biomes: ['rogue', 'dungeon']
         },
         { 
             name: "Скелет-лучник", 
             char: getChar('ENEMY_SKELETON'), 
             color: "#B0BEC5", 
             hp: [15, 15], atk: [1, 2], def: [1, 1], 
-            lootType: "gold", speed: 8, range: 6, // Дальняя атака
-            biomes: ['dungeon', 'rogue', 'boss'] // Страж древних гробниц
+            lootType: "gold", speed: 8, range: 6,
+            biomes: ['dungeon', 'rogue', 'boss']
         },
         { 
             name: "Слизень", 
@@ -161,7 +299,7 @@ const DataModule = (function() {
             color: "#00BCD4", 
             hp: [20, 30], atk: [1, 1], def: [1, 2], 
             lootType: "food", speed: 3, range: 1,
-            biomes: ['cave', 'cellular'] // Живет во влажных пещерах и органических массах
+            biomes: ['cave', 'cellular']
         },
         { 
             name: "Орк-разведчик", 
@@ -169,25 +307,133 @@ const DataModule = (function() {
             color: "#8BC34A", 
             hp: [25, 35], atk: [3, 4], def: [1, 2], 
             lootType: "weapon", speed: 9, range: 1,
-            biomes: ['dungeon', 'arena', 'rogue', 'cave', 'boss'] // Воин арен и глубоких залов
+            biomes: ['dungeon', 'arena', 'rogue', 'cave', 'boss']
         },
 
+        // --- ВАРИАЦИИ БАНДИТА ---
+        { 
+            name: "Дорожный Разбойник", 
+            char: getChar('ENEMY_BANDIT'), 
+            color: "#F57C00", 
+            hp: [20, 28], atk: [3, 5], def: [0, 1], 
+            lootType: "weapon", speed: 11, range: 1,
+            biomes: ['rogue', 'dungeon']
+        },
+        { 
+            name: "Бандит-следопыт", 
+            char: getChar('ENEMY_BANDIT'), 
+            color: "#FFB74D", 
+            hp: [18, 25], atk: [2, 4], def: [0, 1], 
+            lootType: "gold", speed: 13, range: 1,
+            biomes: ['rogue']
+        },
+        { 
+            name: "Главарь шайки", 
+            char: getChar('ENEMY_BANDIT'), 
+            color: "#E65100", 
+            hp: [25, 35], atk: [3, 5], def: [1, 2], 
+            lootType: "weapon", speed: 9, range: 1,
+            biomes: ['rogue', 'dungeon']
+        },
+
+        // --- ВАРИАЦИИ СКЕЛЕТА ---
+        { 
+            name: "Костяной Стрелок", 
+            char: getChar('ENEMY_SKELETON'), 
+            color: "#CFD8DC", 
+            hp: [15, 15], atk: [2, 3], def: [1, 1], 
+            lootType: "gold", speed: 8, range: 6,
+            biomes: ['dungeon', 'rogue']
+        },
+        { 
+            name: "Проклятый Скелет", 
+            char: getChar('ENEMY_SKELETON'), 
+            color: "#90A4AE", 
+            hp: [18, 18], atk: [1, 2], def: [2, 2], 
+            lootType: "gold", speed: 7, range: 6,
+            biomes: ['dungeon', 'boss']
+        },
+        { 
+            name: "Скелет-дозорный", 
+            char: getChar('ENEMY_SKELETON'), 
+            color: "#B0BEC5", 
+            hp: [15, 15], atk: [1, 2], def: [1, 1], 
+            lootType: "gold", speed: 9, range: 6,
+            biomes: ['rogue', 'dungeon']
+        },
+
+        // --- ВАРИАЦИИ СЛИЗНЯ ---
+        { 
+            name: "Кислотный Слизень", 
+            char: getChar('ENEMY_SLIME'), 
+            color: "#00E676", 
+            hp: [20, 30], atk: [2, 3], def: [1, 2], 
+            lootType: "food", speed: 3, range: 1,
+            biomes: ['cave', 'cellular']
+        },
+        { 
+            name: "Ледяной Слизень", 
+            char: getChar('ENEMY_SLIME'), 
+            color: "#80DEEA", 
+            hp: [22, 32], atk: [1, 2], def: [2, 3], 
+            lootType: "food", speed: 2, range: 1,
+            biomes: ['cave', 'cellular']
+        },
+        { 
+            name: "Ядовитый Слизень", 
+            char: getChar('ENEMY_SLIME'), 
+            color: "#76FF03", 
+            hp: [18, 28], atk: [1, 2], def: [1, 2], 
+            lootType: "food", speed: 4, range: 1,
+            biomes: ['cellular', 'cave']
+        },
+
+        // --- ВАРИАЦИИ ОРКА ---
+        { 
+            name: "Орк-воин", 
+            char: getChar('ENEMY_ORC'), 
+            color: "#689F38", 
+            hp: [28, 38], atk: [4, 5], def: [2, 3], 
+            lootType: "weapon", speed: 8, range: 1,
+            biomes: ['dungeon', 'arena', 'boss']
+        },
+        { 
+            name: "Орк-берсерк", 
+            char: getChar('ENEMY_ORC'), 
+            color: "#AED581", 
+            hp: [25, 35], atk: [5, 6], def: [1, 2], 
+            lootType: "weapon", speed: 10, range: 1,
+            biomes: ['arena', 'rogue']
+        },
+        { 
+            name: "Орк-шаман", 
+            char: getChar('ENEMY_ORC'), 
+            color: "#8BC34A", 
+            hp: [22, 32], atk: [3, 4], def: [1, 2], 
+            lootType: "weapon", speed: 9, range: 1,
+            biomes: ['dungeon', 'cave', 'boss']
+        },
+
+        // ==========================================
         // === УРОВЕНЬ 7-9 (Продвинутые) ===
+        // ==========================================
+
+        // --- БАЗОВЫЕ ---
         { 
             name: "Зомби", 
             char: getChar('ENEMY_ZOMBIE'), 
             color: "#607D8B", 
             hp: [40, 55], atk: [4, 7], def: [1, 3], 
             lootType: "gold", speed: 3, range: 1,
-            biomes: ['dungeon', 'boss', 'rogue'] // Медленная нежить глубин
+            biomes: ['dungeon', 'boss', 'rogue']
         },
         { 
             name: "Гарпия", 
             char: getChar('ENEMY_HARPY'), 
             color: "#E91E63", 
             hp: [30, 45], atk: [6, 9], def: [0, 1], 
-            lootType: "weapon", speed: 12, range: 5, // Дальняя атака когтями/камнями
-            biomes: ['cave', 'arena', 'boss'] // Летает в просторных пещерах и на аренах
+            lootType: "weapon", speed: 12, range: 5,
+            biomes: ['cave', 'arena', 'boss']
         },
         { 
             name: "Призрак", 
@@ -195,7 +441,7 @@ const DataModule = (function() {
             color: "#7C4DFF", 
             hp: [25, 35], atk: [5, 8], def: [0, 1], 
             lootType: "gold", speed: 8, range: 1,
-            biomes: ['dungeon', 'rogue', 'boss'] // Беспокоит старые руины и гробницы
+            biomes: ['dungeon', 'rogue', 'boss']
         },
         { 
             name: "Вампир", 
@@ -203,25 +449,133 @@ const DataModule = (function() {
             color: "#C62828", 
             hp: [50, 70], atk: [7, 10], def: [2, 4], 
             lootType: "weapon", speed: 8, range: 1,
-            biomes: ['dungeon', 'boss'] // Элита нежити
+            biomes: ['dungeon', 'boss']
         },
 
+        // --- ВАРИАЦИИ ЗОМБИ ---
+        { 
+            name: "Гнилой Зомби", 
+            char: getChar('ENEMY_ZOMBIE'), 
+            color: "#546E7A", 
+            hp: [45, 60], atk: [4, 7], def: [2, 4], 
+            lootType: "gold", speed: 2, range: 1,
+            biomes: ['dungeon', 'rogue']
+        },
+        { 
+            name: "Быстрый Зомби", 
+            char: getChar('ENEMY_ZOMBIE'), 
+            color: "#78909C", 
+            hp: [35, 50], atk: [5, 8], def: [1, 2], 
+            lootType: "gold", speed: 6, range: 1,
+            biomes: ['dungeon', 'boss']
+        },
+        { 
+            name: "Разлагающийся Труп", 
+            char: getChar('ENEMY_ZOMBIE'), 
+            color: "#455A64", 
+            hp: [40, 55], atk: [3, 6], def: [1, 3], 
+            lootType: "food", speed: 3, range: 1,
+            biomes: ['dungeon', 'rogue']
+        },
+
+        // --- ВАРИАЦИИ ГАРПИИ ---
+        { 
+            name: "Старшая Гарпия", 
+            char: getChar('ENEMY_HARPY'), 
+            color: "#AD1457", 
+            hp: [35, 50], atk: [7, 10], def: [1, 2], 
+            lootType: "weapon", speed: 13, range: 5,
+            biomes: ['cave', 'arena']
+        },
+        { 
+            name: "Гарпия-фурия", 
+            char: getChar('ENEMY_HARPY'), 
+            color: "#D81B60", 
+            hp: [30, 45], atk: [8, 11], def: [0, 1], 
+            lootType: "weapon", speed: 14, range: 5,
+            biomes: ['arena', 'boss']
+        },
+        { 
+            name: "Падшая Гарпия", 
+            char: getChar('ENEMY_HARPY'), 
+            color: "#EC407A", 
+            hp: [28, 40], atk: [6, 9], def: [0, 1], 
+            lootType: "gold", speed: 11, range: 5,
+            biomes: ['cave', 'rogue']
+        },
+
+        // --- ВАРИАЦИИ ПРИЗРАКА ---
+        { 
+            name: "Блуждающий Дух", 
+            char: getChar('ENEMY_GHOST'), 
+            color: "#9575CD", 
+            hp: [25, 35], atk: [5, 8], def: [0, 1], 
+            lootType: "gold", speed: 9, range: 1,
+            biomes: ['dungeon', 'rogue']
+        },
+        { 
+            name: "Теневой Призрак", 
+            char: getChar('ENEMY_GHOST'), 
+            color: "#673AB7", 
+            hp: [30, 40], atk: [6, 9], def: [1, 2], 
+            lootType: "gold", speed: 8, range: 1,
+            biomes: ['dungeon', 'boss']
+        },
+        { 
+            name: "Плачущий Дух", 
+            char: getChar('ENEMY_GHOST'), 
+            color: "#B39DDB", 
+            hp: [22, 32], atk: [4, 7], def: [0, 1], 
+            lootType: "gold", speed: 7, range: 1,
+            biomes: ['rogue', 'dungeon']
+        },
+
+        // --- ВАРИАЦИИ ВАМПИРА ---
+        { 
+            name: "Вампир-аристократ", 
+            char: getChar('ENEMY_VAMPIRE'), 
+            color: "#B71C1C", 
+            hp: [55, 75], atk: [8, 11], def: [3, 5], 
+            lootType: "weapon", speed: 9, range: 1,
+            biomes: ['dungeon', 'boss']
+        },
+        { 
+            name: "Вампир-отродье", 
+            char: getChar('ENEMY_VAMPIRE'), 
+            color: "#D32F2F", 
+            hp: [45, 65], atk: [7, 10], def: [2, 4], 
+            lootType: "weapon", speed: 10, range: 1,
+            biomes: ['dungeon', 'rogue']
+        },
+        { 
+            name: "Ночной Сталкер", 
+            char: getChar('ENEMY_VAMPIRE'), 
+            color: "#E53935", 
+            hp: [50, 70], atk: [9, 12], def: [2, 4], 
+            lootType: "weapon", speed: 11, range: 1,
+            biomes: ['boss', 'rogue']
+        },
+
+        // ==========================================
         // === УРОВЕНЬ 10+ (Элита) ===
+        // ==========================================
+
+        // --- БАЗОВЫЕ ---
         { 
             name: "Тролль", 
             char: getChar('ENEMY_TROLL'), 
             color: "#4CAF50", 
             hp: [70, 100], atk: [8, 12], def: [2, 3], 
             lootType: "gold", speed: 9, range: 1,
-            biomes: ['cave', 'arena'] // Сильный обитатель больших залов
+            biomes: ['cave', 'arena']
         },
         { 
             name: "Лич", 
             char: getChar('ENEMY_LICH'), 
             color: "#7B1FA2", 
             hp: [60, 85], atk: [10, 12], def: [2, 3], 
-            lootType: "weapon", speed: 10, range: 8, // Мощная магия
-            biomes: ['boss', 'rogue'] // Повелитель мертвых в древних руинах
+            lootType: "weapon", speed: 10, range: 8,
+            biomes: ['boss', 'rogue']
         },
         { 
             name: "Голем", 
@@ -229,33 +583,227 @@ const DataModule = (function() {
             color: "#90A4AE", 
             hp: [100, 150], atk: [10, 14], def: [6, 10], 
             lootType: "gold", speed: 8, range: 1,
-            biomes: ['rogue', 'arena', 'fortress'] // Искусственный страж руин и крепостей
+            biomes: ['rogue', 'arena', 'fortress']
         },
         { 
             name: "Дракон", 
             char: getChar('ENEMY_DRAGON'), 
             color: "#FF5722", 
             hp: [90, 130], atk: [12, 18], def: [4, 7], 
-            lootType: "weapon", speed: 10, range: 10, // Огненное дыхание
-            biomes: ['boss', 'arena'] // Король арен и боссов
+            lootType: "weapon", speed: 10, range: 10,
+            biomes: ['boss', 'arena']
         },
+
+        // --- ВАРИАЦИИ ТРОЛЛЯ ---
+        { 
+            name: "Пещерный Тролль", 
+            char: getChar('ENEMY_TROLL'), 
+            color: "#388E3C", 
+            hp: [75, 110], atk: [9, 13], def: [3, 4], 
+            lootType: "gold", speed: 8, range: 1,
+            biomes: ['cave']
+        },
+        { 
+            name: "Боевой Тролль", 
+            char: getChar('ENEMY_TROLL'), 
+            color: "#2E7D32", 
+            hp: [80, 120], atk: [10, 14], def: [3, 5], 
+            lootType: "weapon", speed: 9, range: 1,
+            biomes: ['arena', 'boss']
+        },
+        { 
+            name: "Горный Тролль", 
+            char: getChar('ENEMY_TROLL'), 
+            color: "#43A047", 
+            hp: [85, 130], atk: [8, 12], def: [4, 6], 
+            lootType: "gold", speed: 7, range: 1,
+            biomes: ['cave', 'arena']
+        },
+
+        // --- ВАРИАЦИИ ЛИЧА ---
+        { 
+            name: "Древний Лич", 
+            char: getChar('ENEMY_LICH'), 
+            color: "#4A148C", 
+            hp: [70, 95], atk: [11, 13], def: [3, 4], 
+            lootType: "weapon", speed: 9, range: 8,
+            biomes: ['boss', 'rogue']
+        },
+        { 
+            name: "Лич-некромант", 
+            char: getChar('ENEMY_LICH'), 
+            color: "#6A1B9A", 
+            hp: [65, 90], atk: [10, 12], def: [2, 3], 
+            lootType: "weapon", speed: 10, range: 8,
+            biomes: ['dungeon', 'boss']
+        },
+        { 
+            name: "Темный Маг", 
+            char: getChar('ENEMY_LICH'), 
+            color: "#8E24AA", 
+            hp: [60, 85], atk: [12, 14], def: [2, 3], 
+            lootType: "weapon", speed: 11, range: 8,
+            biomes: ['rogue', 'boss']
+        },
+
+        // --- ВАРИАЦИИ ГОЛЕМА ---
+        { 
+            name: "Каменный Голем", 
+            char: getChar('ENEMY_GOLEM'), 
+            color: "#78909C", 
+            hp: [110, 160], atk: [11, 15], def: [7, 11], 
+            lootType: "gold", speed: 7, range: 1,
+            biomes: ['rogue', 'arena']
+        },
+        { 
+            name: "Железный Голем", 
+            char: getChar('ENEMY_GOLEM'), 
+            color: "#546E7A", 
+            hp: [120, 180], atk: [12, 16], def: [8, 12], 
+            lootType: "gold", speed: 6, range: 1,
+            biomes: ['fortress', 'arena']
+        },
+        { 
+            name: "Руинный Страж", 
+            char: getChar('ENEMY_GOLEM'), 
+            color: "#90A4AE", 
+            hp: [100, 150], atk: [10, 14], def: [6, 10], 
+            lootType: "gold", speed: 8, range: 1,
+            biomes: ['rogue', 'fortress']
+        },
+
+        // --- ВАРИАЦИИ ДРАКОНА ---
+        { 
+            name: "Молодой Дракон", 
+            char: getChar('ENEMY_DRAGON'), 
+            color: "#FF7043", 
+            hp: [80, 120], atk: [10, 16], def: [3, 6], 
+            lootType: "weapon", speed: 11, range: 10,
+            biomes: ['arena', 'boss']
+        },
+        { 
+            name: "Древний Дракон", 
+            char: getChar('ENEMY_DRAGON'), 
+            color: "#D84315", 
+            hp: [100, 150], atk: [14, 20], def: [5, 8], 
+            lootType: "weapon", speed: 9, range: 10,
+            biomes: ['boss']
+        },
+        { 
+            name: "Ледяной Виверна", 
+            char: getChar('ENEMY_DRAGON'), 
+            color: "#FFAB91", 
+            hp: [85, 125], atk: [11, 17], def: [4, 7], 
+            lootType: "weapon", speed: 12, range: 10,
+            biomes: ['arena', 'icy']
+        },
+
+        // ==========================================
+        // === СПЕЦИФИЧЕСКИЕ ДЛЯ БИОМОВ ===
+        // ==========================================
         
-        // === СПЕЦИФИЧЕСКИЕ ДЛЯ БИОМОВ (Новые примеры) ===
+        // --- ЛЕДЯНЫЕ (ICY) ---
         { 
             name: "Ледяной Паук", 
-            char: getChar('ENEMY_SPIDER'), // Убедитесь, что этот ID есть в sprite_registry
+            char: getChar('ENEMY_SPIDER'), 
             color: "#aaddff", 
             hp: [15, 25], atk: [3, 5], def: [1, 2], 
             lootType: "gold", speed: 11, range: 1,
-            biomes: ['icy'] // Только в ледяных пещерах
+            biomes: ['icy']
         },
         { 
             name: "Снежный Йети", 
-            char: getChar('ENEMY_TROLL'), // Можно использовать спрайт тролля или создать новый
+            char: getChar('ENEMY_TROLL'), 
             color: "#ffffff", 
             hp: [60, 90], atk: [8, 12], def: [3, 5], 
             lootType: "food", speed: 7, range: 1,
-            biomes: ['icy'] // Хозяин льдов
+            biomes: ['icy']
+        },
+        { 
+            name: "Ледяной Элементаль", 
+            char: getChar('ENEMY_GOLEM'), 
+            color: "#E1F5FE", 
+            hp: [50, 70], atk: [6, 9], def: [4, 6], 
+            lootType: "gold", speed: 6, range: 1,
+            biomes: ['icy']
+        },
+
+        // --- ПЕЩЕРНЫЕ (CAVE) ---
+        { 
+            name: "Гигантский Паук", 
+            char: getChar('ENEMY_SPIDER'), 
+            color: "#3E2727", 
+            hp: [25, 35], atk: [4, 6], def: [1, 2], 
+            lootType: "food", speed: 10, range: 1,
+            biomes: ['cave', 'cellular']
+        },
+        { 
+            name: "Пещерная Летучая Мышь", 
+            char: getChar('ENEMY_RAT'), // Используем спрайт крысы как базу или создайте ENEMY_BAT
+            color: "#4E342E", 
+            hp: [10, 15], atk: [2, 3], def: [0, 0], 
+            lootType: "food", speed: 14, range: 1,
+            biomes: ['cave', 'cellular']
+        },
+        { 
+            name: "Каменный Червь", 
+            char: getChar('ENEMY_SLIME'), 
+            color: "#795548", 
+            hp: [30, 45], atk: [3, 5], def: [3, 5], 
+            lootType: "gold", speed: 4, range: 1,
+            biomes: ['cave', 'cellular']
+        },
+
+        // --- РУИНЫ (ROGUE) ---
+        { 
+            name: "Разбойник-убийца", 
+            char: getChar('ENEMY_BANDIT'), 
+            color: "#BF360C", 
+            hp: [22, 30], atk: [4, 6], def: [1, 2], 
+            lootType: "weapon", speed: 12, range: 1,
+            biomes: ['rogue']
+        },
+        { 
+            name: "Проклятый Рыцарь", 
+            char: getChar('ENEMY_SKELETON'), 
+            color: "#455A64", 
+            hp: [40, 55], atk: [5, 7], def: [3, 5], 
+            lootType: "weapon", speed: 7, range: 1,
+            biomes: ['rogue', 'dungeon']
+        },
+        { 
+            name: "Теневой Вор", 
+            char: getChar('ENEMY_GHOST'), 
+            color: "#311B92", 
+            hp: [20, 30], atk: [6, 9], def: [0, 1], 
+            lootType: "gold", speed: 13, range: 1,
+            biomes: ['rogue']
+        },
+
+        // --- АРЕНЫ (ARENA) ---
+        { 
+            name: "Гладиатор", 
+            char: getChar('ENEMY_ORC'), 
+            color: "#FF6F00", 
+            hp: [45, 60], atk: [6, 8], def: [3, 5], 
+            lootType: "weapon", speed: 9, range: 1,
+            biomes: ['arena']
+        },
+        { 
+            name: "Боевой Лютоволк", 
+            char: getChar('ENEMY_WOLF'), 
+            color: "#5D4037", 
+            hp: [35, 50], atk: [5, 7], def: [2, 3], 
+            lootType: "food", speed: 12, range: 1,
+            biomes: ['arena']
+        },
+        { 
+            name: "Чемпион Арены", 
+            char: getChar('ENEMY_BANDIT'), 
+            color: "#FF3D00", 
+            hp: [50, 70], atk: [7, 10], def: [2, 4], 
+            lootType: "weapon", speed: 10, range: 1,
+            biomes: ['arena', 'boss']
         }
     ];
 
