@@ -12,6 +12,7 @@ const GameModule = (function() {
     let globalFlags = {}; // <--- ДОБАВИТЬ ЭТУ СТРОКУ
     let tacticalState = null; // Хранит данные текущего боя { arena, playerUnit, enemyUnits, ... }
     window.currentTactic = 'hold'; // Текущая выбранная тактика игрока
+    let isGodMode = false; 
     
 
 
@@ -3716,15 +3717,23 @@ function updateQuestCompass() {
         EffectSystemModule.recalculateStats(player);
     }
 
+    // ... внутри processTurn ...
+
     // 12. Финальная проверка смерти
     if (player.hp <= 0) {
-        RenderModule.log("ВЫ ПОГИБЛИ. F5 для рестарта.", "combat");
-        busy = true; 
+        // === ИЗМЕНЕНИЕ: Проверка на God Mode ===
+        if (!isGodMode) {
+            RenderModule.log("ВЫ ПОГИБЛИ. F5 для рестарта.", "combat");
+            busy = true; 
+        } else {
+            // Если режим бога включен, просто восстанавливаем HP до 1, чтобы не умереть
+            player.hp = 1;
+            RenderModule.log("🛡️ [GOD MODE] Вы получили смертельный удар, но выжили!", "event");
+        }
     }
     
     // === ОБНОВЛЕНИЕ ВИДИМОСТИ ЛОВУШЕК ПЕРЕД ОТРИСОВКОЙ ===
     updateTrapVisibility();
-    
     renderFrame();
 }
 
@@ -4254,6 +4263,9 @@ function checkTrapTrigger(x, y) {
         hasCityTakenTextQuest,
         setGlobalFlag: (flagName, value) => { globalFlags[flagName] = value; },
         getGlobalFlag: (flagName) => globalFlags[flagName] || false,
+        // === НОВОЕ: Экспорт функции проверки God Mode ===
+        isGodModeEnabled: () => isGodMode, 
+        toggleGodMode: () => { isGodMode = !isGodMode; return isGodMode; }, // Удобная функция для переключения
         endTacticalBattle: endTacticalBattle,
         checkBattleEnd: checkBattleEnd, 
         getTacticalState: () => tacticalState,
