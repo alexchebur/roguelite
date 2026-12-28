@@ -33,15 +33,17 @@ const WORLD_BORDER_RADIUS = 1000; // Радиус "материка"
 const BORDER_NOISE_SCALE = 0.02;  // Масштаб искривления берега (чем меньше, тем плавнее)
 // === ВЫЧИСЛЕНИЕ КООРДИНАТ КРЕПОСТИ (ДЕТЕРМИНИРОВАННОЕ) ===
 // Мы используем отдельный сид, чтобы крепость не зависела от генерации чанков
+// === ВЫЧИСЛЕНИЕ КООРДИНАТ КРЕПОСТИ (ТЕСТОВАЯ БЛИЗКОСТЬ) ===
 const FORTRESS_SEED = GLOBAL_CONFIG.WORLD_SEED + 999999;
 const fortressRng = new SeededRandom(FORTRESS_SEED);
 
-// Генерируем "идеальные" координаты в северной зоне
-// Y должен быть между -800 и -900
-//const fortressTargetY = -800 - Math.floor(fortressRng.next() * 100); // От -800 до -899
-const fortressTargetY = -50 - Math.floor(fortressRng.next() * 100); // От -800 до -899
-// X должен быть недалеко от центра, например, от -200 до 200
-const fortressTargetX = Math.floor((fortressRng.next() - 0.5) * 40); 
+// Координаты прямо рядом со стартом (0,0)
+// Y: от 5 до 15 (чуть севернее старта)
+const fortressTargetY = 5 + Math.floor(fortressRng.next() * 10); 
+// X: от -5 до +5 (почти по центру)
+const fortressTargetX = Math.floor((fortressRng.next() - 0.5) * 10); 
+
+
 
 console.log(`🏰 [System] Запланированные координаты Крепости: X=${fortressTargetX}, Y=${fortressTargetY}`);
 /**
