@@ -3202,23 +3202,42 @@ function updateQuestCompass() {
         }
     }
 
-    // === ПРОВЕРКА СМЕРТИ ВРАГОВ (ИСПРАВЛЕННАЯ ДЛЯ BOSS_HUNT) ===
+    // === ПРОВЕРКА СМЕРТИ ВРАГОВ (ИСПРАВЛЕННАЯ ДЛЯ BOSS_HUNT И ЧЕРНОГО МАГА) ===
     function checkDeath() {
         const deadEnemies = enemies.filter(e => e.hp <= 0);
         
         deadEnemies.forEach(enemy => {
+            // === 0. ПРОВЕРКА НА ЧЕРНОГО МАГА (КОНЕЦ ИГРЫ) ===
+            if (enemy.name === "Черный Маг") {
+                RenderModule.log("🏆 ПОБЕДА! Черный Маг повержен! Мир спасен!", "event");
+                RenderModule.log("Игра окончена. Спасибо за игру!", "info");
+                
+                // Ставим глобальный флаг для будущего контента
+                GameModule.setGlobalFlag('black_sorcerer_defeated', true);
+                
+                // Блокируем игру навсегда
+                busy = true;
+                
+                // Показываем финальное сообщение через небольшую задержку, чтобы игрок успел прочитать лог
+                setTimeout(() => {
+                    alert("Поздравляем! Вы победили Черного Мага и закончили игру.");
+                }, 1000);
+                
+                // Прерываем обработку этого врага (лут не важен, так как игра окончена)
+                return; 
+            }
+            // ==========================================
+
             // 1. Выпадение лута
             CombatModule.dropLoot(enemy, currentDepth, items, RenderModule.log);
             
             // 2. Начисление опыта
             gainXp(10 + (currentDepth * 5));
 
-        
-            //2.2. === НОВОЕ: Статистика убийств ===
+            // 2.2. === НОВОЕ: Статистика убийств ===
             if (typeof AchievementsModule !== 'undefined') {
                 AchievementsModule.addStat('kills', 1);
             }
-        
 
             // 3. Проверка квестов
             if (typeof QuestSystemModule !== 'undefined') {
