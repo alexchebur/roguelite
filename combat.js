@@ -53,6 +53,18 @@ const CombatModule = (function() {
 
     // === АТАКА БЛИЖНЕГО БОЯ ===
     function attack(attacker, defender, logFn) { 
+        // === ПРОВЕРКА ЧЕРНОГО МАГА ===
+        if (defender.name === "Черный Маг") {
+            // Проверяем, есть ли у атакующего (игрока) Лунный Кристалл
+            const hasCrystal = attacker.inventory && attacker.inventory.some(item => item.uniqueId === "unique_item_moon_crystal");
+            
+            if (!hasCrystal) {
+                logFn(`${attacker.name || "Вы"} пытается атаковать ${defender.name}, но маг окутан непроницаемым щитом! Без Лунного Кристалла он неуязвим.`, "combat");
+                return false; // Атака не проходит, враг не получает урон
+            }
+        }
+        // ==============================
+
         let dmg = Math.max(1, attacker.atk - defender.def);
         let crit = Math.random() < 0.1;
         if (crit) dmg = Math.floor(dmg * 1.5);
@@ -76,7 +88,6 @@ const CombatModule = (function() {
         }
         return false;
     }
-
     // === ДИСТАНЦИОННАЯ АТАКА (ОБНОВЛЕННАЯ С УЧЕТОМ БОНУСОВ) ===
     function rangedAttack(player, target, weapon, logFn, updateUiFn) {
         // 1. Проверка наличия оружия и типа
