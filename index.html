@@ -474,7 +474,8 @@
     
     <!-- ЛЕВАЯ ВЕРХНЯЯ (40%) -->
     <div id="stats-panel" class="ui-panel">
-        <h3 onclick="if(typeof GameModule !== 'undefined') GameModule.openAchievementsWindow();" style="cursor: pointer;" title="Статистика">Персонаж</h3>
+
+        <h3 onclick="if(typeof GameModule !== 'undefined') { const status = GameModule.toggleGodMode(); RenderModule.log(status ? '🛡️ GOD MODE: ON' : '⚔️ GOD MODE: OFF', 'event'); }" style="cursor: pointer;" title="Переключить бессмертие">Персонаж</h3>
         <div id="ui-stats"></div>
         <h3 style="margin-top: 6px;">Экипировка</h3>
         <div id="ui-equip"></div>
