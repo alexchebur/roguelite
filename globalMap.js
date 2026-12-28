@@ -382,71 +382,59 @@ function generatePOIs(rand, cx, cy, tiles) {
             }
         }
     }
-
-    // === 4. ГЕНЕРАЦИЯ КРЕПОСТИ (В САМОМ КОНЦЕ, ПО ЖЕСТКИМ КООРДИНАТАМ) ===
-    // Мы используем отдельный детерминированный расчет, чтобы крепость была ВСЕГДА в одном месте мира
-    const FORTRESS_SEED = GLOBAL_CONFIG.WORLD_SEED + 999999;
-    const fortressRng = new SeededRandom(FORTRESS_SEED);
-    
-    // Вычисляем целевые координаты крепости один раз для всего мира
-    // Y между -800 и -900 (как в изначальной задумке) или -100/-200 по вашему новому запросу
-    // Давайте используем диапазон -100 ... -200, как вы просили
-    const targetY = -800 - Math.floor(fortressRng.next() * 100); // От -100 до -199
-    const targetX = Math.floor((fortressRng.next() - 0.5) * 40); // От -200 до 200 по X
-    
-    // Проверяем, попадают ли эти координаты в ТЕКУЩИЙ чанк
+    // === 4. КРЕПОСТЬ (ИСПОЛЬЗУЕТ ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ СВЕРХУ) ===
     const chunkStartX = cx * width;
     const chunkStartY = cy * height;
     
-    if (targetX >= chunkStartX && targetX < chunkStartX + width &&
-        targetY >= chunkStartY && targetY < chunkStartY + height) {
+    // Проверяем, находится ли целевая точка внутри текущего чанка
+    if (fortressTargetX >= chunkStartX && fortressTargetX < chunkStartX + width &&
+        fortressTargetY >= chunkStartY && fortressTargetY < chunkStartY + height) {
         
-        const localX = targetX - chunkStartX;
-        const localY = targetY - chunkStartY;
+        const localX = fortressTargetX - chunkStartX;
+        const localY = fortressTargetY - chunkStartY;
         
-        // Проверяем, свободна ли клетка и подходит ли ландшафт
+        // Проверяем, свободна ли клетка (не город, не данж, не слишком близко к другим POI)
         const currentTile = tiles[localY][localX];
-        const isFree = (currentTile === 'plain' || currentTile === 'forest') && 
-                       !isTooClose(localX, localY) &&
-                       currentTile !== 'city' && 
-                       currentTile !== 'dungeon_entrance';
-
-        if (isFree) {
+        const isValidTerrain = (currentTile === 'plain' || currentTile === 'forest');
+        const isNotOccupied = (currentTile !== 'city' && currentTile !== 'dungeon_entrance');
+        
+        if (isValidTerrain && isNotOccupied && !isTooClose(localX, localY)) {
             tiles[localY][localX] = 'fortress';
             pois.push({ 
-                x: targetX, 
-                y: targetY, 
+                x: fortressTargetX, 
+                y: fortressTargetY, 
                 type: 'fortress', 
                 name: "Крепость, Выросшая Из-Под Земли" 
             });
-            console.log(`🏰 [DEBUG] Крепость размещена в чанке (${cx},${cy}) на координатах: X=${targetX}, Y=${targetY}`);
+            console.log(`🏰 [DEBUG] Крепость успешно размещена на (${fortressTargetX}, ${fortressTargetY})`);
         } else {
-            // Если идеальная точка занята, ищем ближайшую свободную вокруг неё
-            let found = false;
-            for (let r = 1; r < 10; r++) {
+            // Если точка занята, пробуем найти ближайшее свободное место в радиусе 5 клеток
+            let placed = false;
+            for (let r = 1; r <= 5; r++) {
                 for (let dy = -r; dy <= r; dy++) {
                     for (let dx = -r; dx <= r; dx++) {
                         const nx = localX + dx;
                         const ny = localY + dy;
                         if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
                             const t = tiles[ny][nx];
-                            if ((t === 'plain' || t === 'forest') && !isTooClose(nx, ny) && t !== 'city' && t !== 'dungeon_entrance') {
+                            if ((t === 'plain' || t === 'forest') && t !== 'city' && t !== 'dungeon_entrance' && !isTooClose(nx, ny)) {
                                 tiles[ny][nx] = 'fortress';
                                 const gx = chunkStartX + nx;
                                 const gy = chunkStartY + ny;
                                 pois.push({ x: gx, y: gy, type: 'fortress', name: "Крепость, Выросшая Из-Под Земли" });
-                                console.log(`🏰 [DEBUG] Крепость смещена на: X=${gx}, Y=${gy}`);
-                                found = true;
+                                console.log(`⚠️ [DEBUG] Крепость смещена на (${gx}, ${gy}) из-за занятости основной точки`);
+                                placed = true;
                                 break;
                             }
                         }
                     }
-                    if (found) break;
+                    if (placed) break;
                 }
-                if (found) break;
+                if (placed) break;
             }
         }
     }
+
 
     return pois;
 }
