@@ -39,9 +39,9 @@ const fortressRng = new SeededRandom(FORTRESS_SEED);
 
 // Координаты прямо рядом со стартом (0,0)
 // Y: от 5 до 15 (чуть севернее старта)
-const fortressTargetY = 5 + Math.floor(fortressRng.next() * 10); 
+const fortressTargetY = 2; 
 // X: от -5 до +5 (почти по центру)
-const fortressTargetX = Math.floor((fortressRng.next() - 0.5) * 10); 
+const fortressTargetX = 2;
 
 
 
