@@ -493,6 +493,17 @@ const DataModule = (function() {
             desc: "Трофей с пленного солдата Безмолвной армии."
         },
 
+        // В массив UNIQUE_ITEM_TEMPLATES добавь этот объект:
+        {
+            id: "unique_item_moon_crystal",
+            baseType: "misc", // Или 'weapon', если хочешь, чтобы он был в слоте оружия
+            baseName: "Лунный Кристалл",
+            uniquePrefix: "Сияющий",
+            color: "#00FFFF", // Циановый
+            char: getChar('ITEM_GOLD'), // Или любой другой символ, например, '*'
+            desc: "Древний артефакт, способный разрушить чары Черного Мага."
+        },
+
         // В data.js, внутри массива UNIQUE_ITEM_TEMPLATES
         {
             id: "unique_armor_stone_boots",
