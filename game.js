@@ -2304,6 +2304,7 @@ function updateQuestCompass() {
     // === СПАВН СУЩНОСТЕЙ ===
     // === СПАВН СУЩНОСТЕЙ ===
     // === СПАВН СУЩНОСТЕЙ ===
+    // === СПАВН СУЩНОСТЕЙ ===
     function spawnDungeonEntities(gx, gy, depth) {
         const cacheKey = `${gx}_${gy}_${depth}`;
         const savedState = dungeonClearState.get(cacheKey);
@@ -2391,9 +2392,60 @@ function updateQuestCompass() {
         const bossAlreadyDefeated = savedState && savedState.bossDefeated;
         const savedBossName = savedState ? savedState.bossName : null;
 
-        // Босс спавнится только в обычных данжах типа 'boss' или если это квестовый босс
-        // В крепости босс не спавнится автоматически, если только это не специальный тип
-        if ((currentDungeonTypeName === 'boss' || currentDungeonTypeName === 'fortress') && !bossAlreadyDefeated) {
+        // === 1. СПЕЦИАЛЬНЫЙ БОСС: ЧЕРНЫЙ МАГ (ТОЛЬКО В КРЕПОСТИ) ===
+        if (isFortress && !bossAlreadyDefeated) {
+             // Проверяем, жив ли уже босс на этом уровне (защита от дублей)
+             const isBossAlive = enemies.some(e => e.name === "Черный Маг");
+
+             if (!isBossAlive) {
+                 let bossPos = null;
+                 let attempts = 0;
+                 
+                 // Поиск позиции подальше от игрока (>15 клеток)
+                 while (!bossPos && attempts < 100) {
+                     const rx = Math.floor(Math.random() * DataModule.MAP_WIDTH);
+                     const ry = Math.floor(Math.random() * DataModule.MAP_HEIGHT);
+                     
+                     if (!MapModule.isWall(rx, ry) && 
+                         !MapModule.isWall(rx+1, ry) && 
+                         !MapModule.isWall(rx, ry+1) && 
+                         !MapModule.isWall(rx+1, ry+1)) {
+                         
+                         const distToPlayer = Math.abs(rx - player.x) + Math.abs(ry - player.y);
+                         if (distToPlayer > 15) {
+                             bossPos = { x: rx, y: ry };
+                         }
+                     }
+                     attempts++;
+                 }
+
+                 if (bossPos) {
+                     // Создаем Черного Мага вручную
+                     const blackSorcerer = {
+                         x: bossPos.x,
+                         y: bossPos.y,
+                         name: "Черный Маг",
+                         char: "M", // Или используй спрайт из реестра, если добавишь
+                         color: "#4B0082", // Индиго/Черный
+                         hp: 500, // Очень много HP
+                         maxHp: 500,
+                         atk: 50, // Огромная атака
+                         def: 20, // Высокая защита
+                         isEnemy: true,
+                         isBoss: true, // Помечаем как босса для визуализации 2x2 если нужно
+                         bossType: "BlackSorcerer",
+                         range: 10, // Дальнобойный
+                         speed: 12, // Быстрый
+                         lootType: "none" // Лут не важен, т.к. это конец игры
+                     };
+                     enemies.push(blackSorcerer);
+                     RenderModule.log("⚠️ Вы чувствуете присутствие невероятной злобы... Черный Маг здесь!", "combat");
+                 }
+             }
+        }
+        // === 2. ОБЫЧНЫЕ БОССЫ (ДАНЖИ ТИПА 'BOSS' ИЛИ КВЕСТОВЫЕ) ===
+        // Важно: исключаем 'fortress', чтобы не спавнить второго босса
+        else if ((currentDungeonTypeName === 'boss') && !bossAlreadyDefeated) {
             // Проверяем, жив ли уже босс на этом уровне (защита от дублей)
             const isBossAlive = enemies.some(e => e.isBoss);
 
@@ -2424,7 +2476,7 @@ function updateQuestCompass() {
                         let bossData;
                         let isQuestBoss = false;
 
-                        // === 1. ПРОВЕРКА АКТИВНОГО КВЕСТА BOSS_HUNT ===
+                        // === ПРОВЕРКА АКТИВНОГО КВЕСТА BOSS_HUNT ===
                         if (typeof QuestSystemModule !== 'undefined') {
                             const bossQuest = activeQuests.find(q => 
                                 q.type === 'BOSS_HUNT' && 
@@ -2442,17 +2494,9 @@ function updateQuestCompass() {
                             }
                         }
 
-                        // === 2. ФОЛБЭК: СЛУЧАЙНЫЙ БОСС (если нет квеста) ===
+                        // === ФОЛБЭК: СЛУЧАЙНЫЙ БОСС (если нет квеста) ===
                         if (!bossData) {
-                            // Если это крепость, можно дать ей уникальное имя или использовать стандартное
-                            if (isFortress) {
-                                bossData = {
-                                    fullName: "Страж Крепости",
-                                    bossType: "Каменный Голем" // Или любой другой тип
-                                };
-                            } else {
-                                bossData = NameGeneratorModule.generateBossName(gx, gy, depth);
-                            }
+                            bossData = NameGeneratorModule.generateBossName(gx, gy, depth);
                         }
 
                         // Создаем сущность босса
