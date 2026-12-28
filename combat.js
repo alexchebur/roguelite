@@ -65,6 +65,23 @@ const CombatModule = (function() {
         }
         // ==============================
 
+        // === ПРОВЕРКА РЕЖИМА БОГА (GOD MODE) ===
+        // Определяем, является ли цель игроком (наличие inventory - надежный маркер)
+        const isPlayerTarget = defender.inventory !== undefined;
+        
+        // Проверяем флаг через GameModule, если он доступен
+        let isGodModeActive = false;
+        if (typeof GameModule !== 'undefined' && typeof GameModule.isGodModeEnabled === 'function') {
+            isGodModeActive = GameModule.isGodModeEnabled();
+        }
+
+        // Если цель - игрок и включен God Mode, блокируем урон
+        if (isPlayerTarget && isGodModeActive) {
+            logFn(`🛡️ [GOD MODE] Атака по вам заблокирована. Вы неуязвимы!`, "event");
+            return false; // Урон не наносится
+        }
+        // ==========================================
+
         let dmg = Math.max(1, attacker.atk - defender.def);
         let crit = Math.random() < 0.1;
         if (crit) dmg = Math.floor(dmg * 1.5);
